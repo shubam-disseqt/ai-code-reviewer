@@ -2,19 +2,19 @@
   
 # sacr
 
-### AI code review that ships with your PRs
+### Code review for pull requests, from one Go binary
 
-<sub>Deterministic engineering · thin agent loop · one Go binary · real bugs, not noise</sub>
+<sub>Deterministic scanners and scoring in Go · per-file LLM review · inline GitHub comments</sub>
 
 <br>
 
-[![CI](https://github.com/shubam-disseqt/shubam-ai-code-reviewer/actions/workflows/ci.yml/badge.svg)](https://github.com/shubam-disseqt/shubam-ai-code-reviewer/actions/workflows/ci.yml)
-[![govulncheck](https://github.com/shubam-disseqt/shubam-ai-code-reviewer/actions/workflows/govulncheck.yml/badge.svg)](https://github.com/shubam-disseqt/shubam-ai-code-reviewer/actions/workflows/govulncheck.yml)
+[![CI](https://github.com/shubam-disseqt/ai-code-reviewer/actions/workflows/ci.yml/badge.svg)](https://github.com/shubam-disseqt/ai-code-reviewer/actions/workflows/ci.yml)
+[![govulncheck](https://github.com/shubam-disseqt/ai-code-reviewer/actions/workflows/govulncheck.yml/badge.svg)](https://github.com/shubam-disseqt/ai-code-reviewer/actions/workflows/govulncheck.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
 [![Go 1.26+](https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go&logoColor=white&style=flat-square)](go.mod)
 [![SLSA](https://img.shields.io/badge/SLSA-build--provenance-D4AF37?style=flat-square)](https://slsa.dev)
 
-**[Website](https://shubam-disseqt.github.io/shubam-ai-code-reviewer/)** · **[Docs](https://shubam-disseqt.github.io/shubam-ai-code-reviewer/docs)** · [Quickstart](#quick-start) · [Architecture](#architecture) · [Integrate](#integrate)
+**[Website](https://shubam-disseqt.github.io/ai-code-reviewer/)** · **[Docs](https://shubam-disseqt.github.io/ai-code-reviewer/docs)** · [Quickstart](#quick-start) · [Architecture](#architecture) · [Integrate](#integrate)
 
 <br>
 
@@ -24,13 +24,16 @@
 
 ## Quick start
 
+sacr is pre-release: no tagged release is published yet, so build from source (Go 1.26.2+).
+
 ```bash
-brew install shubam-disseqt/tap/sacr
-export OPENAI_API_KEY=sk-...
-sacr review --pr 42 --format github
+git clone https://github.com/shubam-disseqt/ai-code-reviewer.git
+cd ai-code-reviewer && make build
+export OPENAI_API_KEY=...            # or ANTHROPIC_API_KEY, DEEPSEEK_API_KEY
+./bin/sacr review --from main --to HEAD --format github --pr 42
 ```
 
-Every PR gets inline review, effort score, package-imports diagram, and risk labels. Push a fix commit — resolved findings drop, unfixed carry, new bugs surface. Full flags: [CLI reference](https://shubam-disseqt.github.io/shubam-ai-code-reviewer/docs/reference/cli).
+Each run posts one review with inline comments, an effort score, a package-imports diagram and labels. After a fix commit, resolved findings drop, open ones carry over and new ones appear. All flags: [CLI reference](https://shubam-disseqt.github.io/ai-code-reviewer/docs/reference/cli).
 
 ---
 
@@ -72,7 +75,7 @@ Every PR gets inline review, effort score, package-imports diagram, and risk lab
 </tr>
 </table>
 
-Per-feature detail: [capabilities docs](https://shubam-disseqt.github.io/shubam-ai-code-reviewer/docs/capabilities).
+Per-feature detail: [capabilities docs](https://shubam-disseqt.github.io/ai-code-reviewer/docs/capabilities).
 
 ---
 
@@ -170,28 +173,21 @@ flowchart TD
 
 </details>
 
-Full package map: [architecture docs](https://shubam-disseqt.github.io/shubam-ai-code-reviewer/docs/architecture/pipeline).
+Full package map: [architecture docs](https://shubam-disseqt.github.io/ai-code-reviewer/docs/architecture/pipeline).
 
 ---
 
 ## Integrate
 
-```yaml
-- uses: shubam-disseqt/shubam-ai-code-reviewer@v1
-  with:
-    pr-number: ${{ github.event.pull_request.number }}
-    api-key: ${{ secrets.OPENAI_API_KEY }}
-    github-token: ${{ secrets.GITHUB_TOKEN }}
-```
-
-Homebrew · npm · Docker · direct binary: [installation docs](https://shubam-disseqt.github.io/shubam-ai-code-reviewer/docs/getting-started/installation).
+A GitHub Action (`action.yml`) runs the `ghcr.io/shubam-disseqt/sacr` image. It works once the first release publishes that image and the `v1` tag. See the [GitHub Action docs](https://shubam-disseqt.github.io/ai-code-reviewer/docs/getting-started/github-action).
 
 ---
 
-## Why sacr
+## Audit results
 
-|  | sacr | CodeRabbit | Greptile | Ellipsis |
-|---|:-:|:-:|:-:|:-:|
+Seeded-bug audit, September 2026, `gpt-4o-mini`, 10 pull requests plus one 40-file pull request: 21 of 21 seeded bugs found, about 1 false positive per 10 findings, about $0.006 of LLM cost per PR. Method: [benchmark docs](https://shubam-disseqt.github.io/ai-code-reviewer/docs/capabilities/benchmark).
+
+---|:-:|:-:|:-:|:-:|
 | Single binary | Yes | — | — | — |
 | Deterministic scoring | Yes | — | — | — |
 | Depgraph from real imports | Yes | — | — | — |
@@ -206,6 +202,6 @@ Bring your own model. Own the data. Verify every claim.
 <div align="center">
 
 **Apache-2.0**
-[Website](https://shubam-disseqt.github.io/shubam-ai-code-reviewer/) · [Docs](https://shubam-disseqt.github.io/shubam-ai-code-reviewer/docs) · [Issues](https://github.com/shubam-disseqt/shubam-ai-code-reviewer/issues) · [Discussions](https://github.com/shubam-disseqt/shubam-ai-code-reviewer/discussions) · [Roadmap](ROADMAP.md)
+[Website](https://shubam-disseqt.github.io/ai-code-reviewer/) · [Docs](https://shubam-disseqt.github.io/ai-code-reviewer/docs) · [Issues](https://github.com/shubam-disseqt/ai-code-reviewer/issues) · [Discussions](https://github.com/shubam-disseqt/ai-code-reviewer/discussions) · [Roadmap](ROADMAP.md)
 
 </div>

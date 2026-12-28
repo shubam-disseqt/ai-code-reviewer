@@ -10,7 +10,7 @@ const config = {
   // than a live handler. Fumadocs falls back to a client-side search index
   // for static builds, so search still works from the browser.
   output: 'export',
-  // GitHub Pages serves this under /shubam-ai-code-reviewer/. Setting
+  // GitHub Pages serves this under /<repo>/ (set by CI). Setting
   // basePath tells Next to prefix every internal link and asset with it,
   // so the site works both at the root (Vercel) and under the repo path.
   basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? '',

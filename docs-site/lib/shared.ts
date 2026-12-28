@@ -7,7 +7,7 @@ export const docsContentRoute = '/llms.mdx/docs';
 
 export const gitConfig = {
   user: 'shubam-disseqt',
-  repo: 'shubam-ai-code-reviewer',
+  repo: 'ai-code-reviewer',
   branch: 'main',
 };
 

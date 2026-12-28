@@ -1,40 +1,43 @@
 ---
 title: Installation
-description: Build sacr from source today. Shell installer, npm, Docker, and GitHub Action channels ship in Phase 9.
+description: Build sacr from source. Packaged releases are not published yet.
 ---
 
-Distribution channels are planned for Phase 9. Until then, build from source.
+sacr is pre-release. No tagged release exists yet, so the only working install is from source.
 
 ## Build from source
 
+Requires Go 1.26.2 or later and `make`.
+
 ```bash
-git clone https://github.com/shubam-disseqt/shubam-ai-code-reviewer.git
-cd shubam-ai-code-reviewer
+git clone https://github.com/shubam-disseqt/ai-code-reviewer.git
+cd ai-code-reviewer
 make build
 ./bin/sacr version
 ```
 
-## Planned channels (Phase 9)
+The binary is written to `./bin/sacr`. Move it onto your `PATH` to call it as `sacr`.
 
-| Channel | Command |
-| --- | --- |
-| Shell installer (POSIX) | `curl -fsSL https://raw.githubusercontent.com/shubam-disseqt/shubam-ai-code-reviewer/main/install.sh \| sh` |
-| PowerShell installer (Windows) | `irm https://raw.githubusercontent.com/shubam-disseqt/shubam-ai-code-reviewer/main/install.ps1 \| iex` |
-| npm meta package | `npm install -g @disseqt/shubam-ai-code-reviewer` |
-| Docker | `docker run --rm -v $PWD:/repo -w /repo ghcr.io/shubam-disseqt/shubam-ai-code-reviewer:latest review --from main --to HEAD` |
-| GitHub Action | See [GitHub Action](/docs/getting-started/github-action). |
-
-## Supply-chain verification
-
-Every release is attested via GitHub's SLSA build-provenance mechanism. Verify a downloaded binary with:
+## Check your environment
 
 ```bash
-gh attestation verify --owner shubam-disseqt ./sacr-linux-amd64
+./bin/sacr doctor
 ```
+
+`doctor` checks the LLM provider, git, the index database, the org-rules repo and the GitHub token. It makes no paid API calls.
+
+## Packaged channels (after the first release)
+
+These are built by the release workflow and become available when `v1.0.0` is tagged:
+
+- Prebuilt binaries for Linux, macOS and Windows, with SHA-256 sums and SLSA provenance
+- Container image at `ghcr.io/shubam-disseqt/sacr`
+- [GitHub Action](/docs/getting-started/github-action)
+- Homebrew formula and npm package (sources in `packaging/`)
 
 ## Next steps
 
 <Cards>
   <Card title="Quickstart" href="/docs/getting-started/quickstart" description="Configure a provider and run your first review." />
-  <Card title="Configuration" href="/docs/reference/configuration" description="Env vars and config file reference." />
+  <Card title="Configuration" href="/docs/reference/configuration" description="Environment variables and config file." />
 </Cards>

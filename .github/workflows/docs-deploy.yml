@@ -38,12 +38,14 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # Reads the Pages base path from the repo itself, so a repo rename
+      # can't leave the site pointing at a stale /<old-name>/ prefix.
+      - id: pages
+        uses: actions/configure-pages@v5
+
       - name: Build Fumadocs static export
         env:
-          # Pages serves the site under /shubam-ai-code-reviewer/. basePath
-          # in next.config.mjs reads this at build time so internal links
-          # and assets resolve under the repo path.
-          NEXT_PUBLIC_BASE_PATH: /shubam-ai-code-reviewer
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: pnpm build
 
       - name: Add .nojekyll marker

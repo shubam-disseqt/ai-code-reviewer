@@ -3,7 +3,7 @@ title: Troubleshooting
 description: Symptoms, causes, and fixes for common sacr issues — docs server, credentials, indexing, comments, overlap, rules, logging.
 ---
 
-Symptoms, causes, and fixes. If none of these match, please [open an issue](https://github.com/shubam-disseqt/shubam-ai-code-reviewer/issues) with the exact command line and (redacted) output.
+Symptoms, causes, and fixes. If none of these match, please [open an issue](https://github.com/shubam-disseqt/ai-code-reviewer/issues) with the exact command line and (redacted) output.
 
 ## `sacr docs` prints *listening at...* but the browser can't connect
 
@@ -184,16 +184,16 @@ Coverage reports show `internal/llm` sitting around 40%.
 Not a bug. Provider glue in `internal/llm` is only exercised end-to-end — not by unit tests yet.
 
 ### Fix
-Coverage rises as Phase 6+ wires more providers into the review path. Track progress on the [roadmap](https://github.com/shubam-disseqt/shubam-ai-code-reviewer/blob/main/ROADMAP.md).
+Coverage rises as Phase 6+ wires more providers into the review path. Track progress on the [roadmap](https://github.com/shubam-disseqt/ai-code-reviewer/blob/main/ROADMAP.md).
 
 ## How to file a bug
 
 For everything except security issues:
 
-- Open a ticket at [github.com/shubam-disseqt/shubam-ai-code-reviewer/issues](https://github.com/shubam-disseqt/shubam-ai-code-reviewer/issues).
+- Open a ticket at [github.com/shubam-disseqt/ai-code-reviewer/issues](https://github.com/shubam-disseqt/ai-code-reviewer/issues).
 - Include: `sacr version --json` output, the exact command, and the first ~50 lines of stderr with `-vv`.
 - Redact any real diff content that isn't necessary to reproduce.
 
 <Callout type="error">
-For security-relevant issues (credential leak paths, path traversal, RCE), do **not** use public Issues. See [Security](/docs/operations/security) and the repo's [SECURITY.md](https://github.com/shubam-disseqt/shubam-ai-code-reviewer/blob/main/SECURITY.md) for private disclosure.
+For security-relevant issues (credential leak paths, path traversal, RCE), do **not** use public Issues. See [Security](/docs/operations/security) and the repo's [SECURITY.md](https://github.com/shubam-disseqt/ai-code-reviewer/blob/main/SECURITY.md) for private disclosure.
 </Callout>
