@@ -1,27 +1,29 @@
 ---
-title: shubam-ai-code-reviewer
-description: AI code review that ships with your PRs. Deterministic engineering wrapped around a thin agent loop — real bugs, not noise.
+title: Introduction
+description: What sacr is and where to start.
 ---
 
-**`sacr`** is a single-binary AI code reviewer that plugs directly into your PR workflow. Deterministic engineering wrapped around a thin LLM agent loop. Bring your own model. Own the data. Verify every claim.
+**`sacr`** reviews pull requests from a single Go binary. It reads the diff, runs deterministic scanners, asks an LLM to review each changed file, and posts inline comments. Scoring, deduplication and the effort score are computed in Go, not by the model.
+
+<Callout>
+  Pre-release. Build from source; packaged releases are not published yet.
+</Callout>
 
 ## At a glance
 
 | | |
 |---|---|
-| **Recall** | 21 / 21 seeded bugs caught on the 10-PR audit (100%) |
-| **Precision** | ~1 false positive per 10 findings |
-| **Cost** | ~$0.006 per PR at `gpt-4o-mini`; $220/year at 100 PRs/day |
-| **Latency** | Median 20–30 s per PR; 150 s on a 40-file mega PR |
 | **Providers** | Anthropic · OpenAI · AWS Bedrock · DeepSeek |
-| **Languages** | Go · TypeScript · Python · Ruby · JavaScript |
+| **Outputs** | `stdout` · `json` · `github` (inline PR review) · `sarif` |
+| **Scanners** | gitleaks · semgrep · govulncheck (skipped if not installed) |
 | **Platforms** | Linux · macOS · Windows |
+| **Seeded-bug audit** | 21 / 21 found, ~1 false positive per 10 findings, ~$0.006 per PR with `gpt-4o-mini` ([details](/docs/capabilities/benchmark)) |
 
 ## Start here
 
 <Cards>
-  <Card title="Quickstart" href="/docs/getting-started/quickstart" description="Install sacr and review a diff in under two minutes." />
-  <Card title="Installation" href="/docs/getting-started/installation" description="Homebrew, npm, Docker, or direct binary — pick your channel." />
+  <Card title="Quickstart" href="/docs/getting-started/quickstart" description="Build sacr and review a diff." />
+  <Card title="Installation" href="/docs/getting-started/installation" description="Build from source." />
   <Card title="GitHub Action" href="/docs/getting-started/github-action" description="Drop-in review on every pull request." />
   <Card title="CLI Reference" href="/docs/reference/cli" description="Every flag, every command, one page." />
 </Cards>

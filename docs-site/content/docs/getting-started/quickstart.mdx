@@ -1,65 +1,70 @@
 ---
 title: Quickstart
-description: Install sacr, configure a provider, and post an inline review to your first PR.
+description: Build sacr, set a provider key, and review a diff.
 ---
 
-Once binaries ship (Phase 9), this is the shortest path to your first review.
-
-<Callout type="warn">
-  **Not yet functional.** The full `sacr review` command lands in Phase 8. Today, only `sacr version` and `sacr docs` work end-to-end. See [ROADMAP.md](https://github.com/shubam-disseqt/shubam-ai-code-reviewer/blob/main/ROADMAP.md) for phase status.
-</Callout>
-
-## Install
+## 1. Build
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/shubam-disseqt/shubam-ai-code-reviewer/main/install.sh | sh
+git clone https://github.com/shubam-disseqt/ai-code-reviewer.git
+cd ai-code-reviewer
+make build
+export PATH="$PWD/bin:$PATH"
 ```
 
-## Configure a provider
+## 2. Set a provider key
+
+Set one key. To choose the provider explicitly, set `SACR_PROVIDER` to `anthropic`, `openai`, `bedrock` or `deepseek`.
 
 ```bash
-export ANTHROPIC_API_KEY=...        # or OPENAI_API_KEY, or use Bedrock via the AWS credential chain
+export OPENAI_API_KEY=...         # or ANTHROPIC_API_KEY, DEEPSEEK_API_KEY
+                                  # Bedrock: AWS_BEARER_TOKEN_BEDROCK or the AWS credential chain
+```
+
+## 3. Review a diff
+
+From inside the repository you want reviewed:
+
+```bash
+sacr review --from main --to HEAD
+```
+
+With no flags, sacr reviews uncommitted changes in the working tree. Use `--commit <sha>` for a single commit.
+
+## 4. Post the review to a pull request
+
+```bash
+export GITHUB_TOKEN=...           # needs pull-requests: write
+sacr review --from main --to HEAD --format github --pr 42
+```
+
+This posts one review with inline comments and updates the PR description block.
+
+## Other outputs
+
+```bash
+sacr review --from main --to HEAD --format json  --output result.json
+sacr review --from main --to HEAD --format sarif --output result.sarif
 ```
 
 ## Index database
 
-The code index is always on. `sacr` keeps one SQLite file per repo under
-`~/.sacr/index/` and fills it as it reviews — no setup step. To put it
-somewhere else (a persistent CI volume, for example):
+sacr keeps one SQLite index per repository under `~/.sacr/index/` and updates it during reviews. No setup is needed. To store it elsewhere:
 
 ```bash
 export SACR_DB_URL="sqlite:///path/to/index.db"
 ```
 
-## Optional: point at an org rules repo
+## Org rules (optional)
 
 ```bash
-export SACR_ORG_RULES_REPO=disseqt/z-review-rules
-```
-
-## Review the current diff
-
-```bash
-cd your-project
-sacr review --from main --to HEAD --format json --output result.json
-```
-
-## Post inline comments to a PR
-
-```bash
-sacr review --from main --to HEAD --format github --pr 42
-```
-
-## See the docs
-
-```bash
-sacr docs
+export SACR_ORG_RULES_REPO=your-org/review-rules
 ```
 
 ## Next steps
 
 <Cards>
-  <Card title="GitHub Action" href="/docs/getting-started/github-action" description="Automate this on every PR." />
+  <Card title="CLI reference" href="/docs/reference/cli" description="Every command and flag." />
   <Card title="Providers" href="/docs/reference/providers" description="Anthropic, OpenAI, Bedrock, DeepSeek." />
-  <Card title="Review rules" href="/docs/capabilities/review-rules" description="What sacr looks for." />
+  <Card title="Review rules" href="/docs/capabilities/review-rules" description="What sacr checks for." />
 </Cards>

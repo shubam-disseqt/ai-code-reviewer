@@ -1,9 +1,13 @@
 ---
 title: GitHub Action
-description: Drop-in reusable action that runs sacr on every pull request. Three lines of `with:` and every PR gets an inline review.
+description: Reusable action that runs sacr on every pull request.
 ---
 
-Drop-in reusable action that runs `sacr` on every pull request. The action wraps the [published Docker image](/docs/getting-started/docker) so downstream repos don't need Go installed and don't need to think about install scripts.
+<Callout type="warn">
+  **Available after the first release.** The action runs the `ghcr.io/shubam-disseqt/sacr` image and is referenced as `@v1`. Neither the image nor the `v1` tag is published yet.
+</Callout>
+
+Reusable action that runs `sacr` on every pull request. The action wraps the [published Docker image](/docs/getting-started/docker) so downstream repos don't need Go installed and don't need to think about install scripts.
 
 ## Minimal usage
 
@@ -25,14 +29,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0        # sacr needs the base ref
-      - uses: shubam-disseqt/shubam-ai-code-reviewer@v1
+      - uses: shubam-disseqt/ai-code-reviewer@v1
         with:
           pr-number: ${{ github.event.pull_request.number }}
           api-key: ${{ secrets.OPENAI_API_KEY }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-That's it. Three lines of `with:` and every PR gets an inline review.
+Each pull request event posts one review with inline comments.
 
 ## Inputs
 
@@ -52,7 +56,7 @@ That's it. Three lines of `with:` and every PR gets an inline review.
 ## Pinning in production
 
 ```yaml
-- uses: shubam-disseqt/shubam-ai-code-reviewer@v1
+- uses: shubam-disseqt/ai-code-reviewer@v1
   with:
     pr-number: ${{ github.event.pull_request.number }}
     image: ghcr.io/shubam-disseqt/sacr:v1.0.0
@@ -84,7 +88,7 @@ runs as uid 1000, so the cached directory must be writable by it.
     path: .sacr-cache
     key: sacr-index-${{ github.repository }}
 - run: mkdir -p .sacr-cache && chmod a+rwX .sacr-cache
-- uses: shubam-disseqt/shubam-ai-code-reviewer@v1
+- uses: shubam-disseqt/ai-code-reviewer@v1
   with:
     pr-number: ${{ github.event.pull_request.number }}
     api-key: ${{ secrets.OPENAI_API_KEY }}

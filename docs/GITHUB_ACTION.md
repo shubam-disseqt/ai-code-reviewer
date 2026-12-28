@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0        # sacr needs the base ref
-      - uses: shubam-disseqt/shubam-ai-code-reviewer@v1
+      - uses: shubam-disseqt/ai-code-reviewer@v1
         with:
           pr-number: ${{ github.event.pull_request.number }}
           api-key: ${{ secrets.OPENAI_API_KEY }}
@@ -51,7 +51,7 @@ That's it. Three lines of `with:` and every PR gets an inline review.
 ## Pinning in production
 
 ```yaml
-- uses: shubam-disseqt/shubam-ai-code-reviewer@v1
+- uses: shubam-disseqt/ai-code-reviewer@v1
   with:
     pr-number: ${{ github.event.pull_request.number }}
     image: ghcr.io/shubam-disseqt/sacr:v1.0.0
@@ -84,7 +84,7 @@ runs as uid 1000, so the cached directory must be writable by it.
     path: .sacr-cache
     key: sacr-index-${{ github.repository }}
 - run: mkdir -p .sacr-cache && chmod a+rwX .sacr-cache
-- uses: shubam-disseqt/shubam-ai-code-reviewer@v1
+- uses: shubam-disseqt/ai-code-reviewer@v1
   with:
     pr-number: ${{ github.event.pull_request.number }}
     api-key: ${{ secrets.OPENAI_API_KEY }}

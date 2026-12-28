@@ -17,7 +17,7 @@ Images are published with Sigstore-backed **SBOM + provenance attestations** by
 
 ```bash
 gh attestation verify oci://ghcr.io/shubam-disseqt/sacr:v1.0.0 \
-  --repo shubam-disseqt/shubam-ai-code-reviewer
+  --repo shubam-disseqt/ai-code-reviewer
 ```
 
 ## Pin, don't float

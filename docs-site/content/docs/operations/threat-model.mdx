@@ -4,7 +4,7 @@ description: Assets, trust boundaries, data flows, and per-threat mitigations fo
 ---
 
 Version: 1.0 (Phase 9 hardening).
-Owners: repo maintainers. Reporting: see [SECURITY.md](https://github.com/shubam-disseqt/shubam-ai-code-reviewer/blob/main/SECURITY.md).
+Owners: repo maintainers. Reporting: see [SECURITY.md](https://github.com/shubam-disseqt/ai-code-reviewer/blob/main/SECURITY.md).
 
 This document is the security counterpart to the [architecture docs](/docs/architecture). Where architecture says "what and how", this document says "what could go wrong, why we care, and what we did about it". It is scoped to the `sacr` binary and its release channels — not to the model providers `sacr` calls, and not to the user's target repositories.
 
@@ -113,7 +113,7 @@ Each threat has a concrete file or env-var mitigation. Numbering is stable — d
 
 **Mitigation.** `internal/docsserver/hostguard.go` rejects any request whose `Host` header is not on an allowlist. The default allowlist is loopback only (`127.0.0.1`, `[::1]`, `localhost`). Non-loopback binds require the operator to opt in via `$SACR_DOCS_ALLOWED_HOSTS` (comma-separated). The docs server serves only static content from the embedded FS — no state to attack.
 
-**Residual.** A user who explicitly adds a public hostname to the allowlist takes on the associated risk. This is documented in [SECURITY.md](https://github.com/shubam-disseqt/shubam-ai-code-reviewer/blob/main/SECURITY.md) and in `sacr docs --help`.
+**Residual.** A user who explicitly adds a public hostname to the allowlist takes on the associated risk. This is documented in [SECURITY.md](https://github.com/shubam-disseqt/ai-code-reviewer/blob/main/SECURITY.md) and in `sacr docs --help`.
 
 ### T5. MITM on API communication
 
@@ -193,6 +193,6 @@ Explicitly out of scope, so scope creep is loud:
 
 ## 6. Reporting security issues
 
-See [SECURITY.md](https://github.com/shubam-disseqt/shubam-ai-code-reviewer/blob/main/SECURITY.md) for coordinated disclosure. Do not open public issues for security bugs. GitHub's private vulnerability reporting is the primary channel; `security@disseqt.ai` is the fallback.
+See [SECURITY.md](https://github.com/shubam-disseqt/ai-code-reviewer/blob/main/SECURITY.md) for coordinated disclosure. Do not open public issues for security bugs. GitHub's private vulnerability reporting is the primary channel; `security@disseqt.ai` is the fallback.
 
 Any change to this document that expands scope, removes a mitigation, or adds a new threat class MUST be reviewed by a maintainer with the `security` label attached to the PR.

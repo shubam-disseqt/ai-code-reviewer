@@ -19,8 +19,8 @@ Requirements:
 - Node 20+ (for the docs site under `docs/`, only when authoring)
 
 ```sh
-git clone https://github.com/shubam-disseqt/shubam-ai-code-reviewer.git
-cd shubam-ai-code-reviewer
+git clone https://github.com/shubam-disseqt/ai-code-reviewer.git
+cd ai-code-reviewer
 make build
 ./bin/sacr version
 ./bin/sacr docs
